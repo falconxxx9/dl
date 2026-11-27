@@ -1,0 +1,49 @@
+Using a deep feed forward network with 2 hidden layers for 
+performing linear regression and predicting values.  
+
+from keras.models import Sequential
+from keras.layers import Dense
+from sklearn.datasets import make_regression
+from sklearn.preprocessing import MinMaxScaler
+
+X, Y = make_regression(
+    n_samples=100,
+    n_features=2,
+    noise=0.1,
+    random_state=1
+)
+
+scalarX = MinMaxScaler()
+scalarY = MinMaxScaler()
+
+scalarX.fit(X)
+scalarY.fit(Y.reshape(100, 1))
+
+X = scalarX.transform(X)
+Y = scalarY.transform(Y.reshape(100, 1))
+
+model = Sequential()
+model.add(Dense(4, input_dim=2, activation='relu'))
+model.add(Dense(4, activation='relu'))
+model.add(Dense(1, activation='linear'))
+
+model.compile(loss='mse', optimizer='adam')
+
+model.fit(X, Y, epochs=1000, verbose=0)
+
+print("26KSMSCCS02 ABUZAR ANSARI")
+
+Xnew, _ = make_regression(
+    n_samples=3,
+    n_features=2,
+    noise=0.1,
+    random_state=1
+)
+
+Xnew = scalarX.transform(Xnew)
+Ynew = model.predict(Xnew, verbose=0)
+
+Ynew = scalarY.inverse_transform(Ynew)
+
+for i in range(len(Xnew)):
+    print("X=%s Predicted=%s" % (Xnew[i], Ynew[i][0]))
