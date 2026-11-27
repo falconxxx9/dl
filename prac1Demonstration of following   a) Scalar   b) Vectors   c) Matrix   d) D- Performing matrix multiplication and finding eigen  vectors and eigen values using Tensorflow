@@ -1,0 +1,91 @@
+Practical No. 1
+Title: Demonstrate the following: a. scalar b. vectors c. matrix d. 
+Performing matrix multiplication and finding eigen vectors and eigen values using Tensorflow
+
+1A-1 — Scalar Arithmetic & Data Types
+Question: Demonstrate scalar operations and types.
+
+Python
+print("ABUZAR ANSARI 26KSMSCCS02")
+a = 5
+b = 7.5
+print(type(a))
+print(type(b))
+# addition
+add = a + b
+print("Addition: ", add)
+# subtraction
+sub = a - b
+print("Subtraction: ", sub)
+# multiplication
+mul = a * b
+print("Multiply: ", mul)
+# division
+div = a / b
+print("Division: ", div)
+
+1A-2 — Scalar Check Using NumPy
+Question: Check whether values/arrays/booleans are scalars using NumPy.
+Python
+import numpy as np
+print("ABUZAR ANSARI 26KSMSCCS02")
+def isscalar(num):
+    if isinstance(num, np.generic):
+        return True
+    else:
+        return False
+
+print(np.isscalar(3.7))
+print(np.isscalar([32, 33, 34, 35]))
+print(np.isscalar(False))
+
+1B — Vectors
+Question: Demonstrate vector concatenation, addition, and cross product.
+Python Code:
+import numpy as np
+print("ABUZAR ANSARI 26KSMSCCS02")
+x = [1, 2, 3]
+y = [4, 5, 6]
+print("Concatination '+':", x + y)
+print("Addition: ", np.add(x, y))
+print("Cross Product: ", np.cross(x, y))
+
+1C — Matrices
+Question: Demonstrate matrix creation, shape, multiplication, transpose, and addition.
+Python Code:
+import numpy as np
+print("ABUZAR ANSARI 26KSMSCCS02")
+x = np.matrix([[1, 2],
+               [3, 4]])
+y = np.matrix([[5, 6],
+               [7, 8]])
+print("Matrix 1: \n", x)
+print("Matrix 2: \n", y)
+# shape
+print("Shape matrix 1: ", x.shape)
+print("Shape matrix 2: ", y.shape)
+# matrix multiplication
+print("Matrix multiplication: ", np.matmul(x, y))
+# matrix transpose
+print("Matrix 1 Transpose: ", np.transpose(x))
+# matrix addition
+print("Matrix Addition: ", np.add(x, y))
+
+1D — Matrix Multiplication, Eigen Vectors, and Eigen Values Using TensorFlow
+Question: Performing matrix multiplication and finding eigen vectors and eigen values using Tensorflow.
+Python Code:
+
+import tensorflow as tf
+print("ABUZAR ANSARI 26KSMSCCS02")
+print("Matrix Multiplication Demo")
+x = tf.constant([1, 2, 3, 4, 5, 6], shape=[2, 3])
+print("Matrix 1: \n", x)
+y = tf.constant([7, 8, 9, 10, 11, 12], shape=[3, 2])
+print("Matrix 2: \n", y)
+z = tf.matmul(x, y)
+print("Product: ", z)
+e_matrix = tf.random.uniform([2, 2], minval=3, maxval=10, dtype=tf.float32, name="matrixA")
+print("Matrix A: \n", e_matrix)
+eigen_values, eigen_vectors = tf.linalg.eigh(e_matrix)
+print("Eigen Vectors: \n", eigen_vectors)
+print("\nEigen Values: \n", eigen_values)
