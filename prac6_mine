@@ -1,0 +1,106 @@
+A. Aim: Using deep feed forward network with 2 hidden layers for performing multiclass 
+classification and predicting the class.
+
+from keras.models import Sequential
+from keras.layers import Dense
+from sklearn.preprocessing import MinMaxScaler
+from sklearn.datasets import make_blobs
+
+X, Y = make_blobs(
+    n_samples=100,
+    n_features=2,
+    centers=3,
+    random_state=1
+)
+
+scalar = MinMaxScaler()
+scalar.fit(X)
+X = scalar.transform(X)
+
+model = Sequential()
+model.add(Dense(4, input_dim=2, activation='relu'))
+model.add(Dense(4, activation='relu'))
+model.add(Dense(3, activation='softmax'))
+
+print("26KSMSCCS02 ABUZAR ANSARI")
+model.summary()
+
+model.compile(
+    loss='sparse_categorical_crossentropy',
+    optimizer='adam',
+    metrics=['accuracy']
+)
+
+model.fit(X, Y, epochs=500, verbose=0)
+
+Xnew, Yreal = make_blobs(
+    n_samples=3,
+    centers=3,
+    n_features=2,
+    random_state=1
+)
+
+Xnew = scalar.transform(Xnew)
+Ynew = model.predict(Xnew)
+
+for i in range(len(Xnew)):
+    print(
+        "X=%s, Predicted=%s, Desired=%s"
+        % (Xnew[i], Ynew[i].argmax(), Yreal[i])
+    )
+
+
+
+
+B. Aim: Using deep feed forward network with 2 hidden layers for performing multiclass 
+classification and predicting the probability class. 
+
+
+from keras.models import Sequential
+from keras.layers import Dense
+from sklearn.preprocessing import MinMaxScaler
+from sklearn.datasets import make_blobs
+
+X, Y = make_blobs(
+    n_samples=100,
+    n_features=2,
+    centers=3,
+    random_state=1
+)
+
+scalar = MinMaxScaler()
+scalar.fit(X)
+X = scalar.transform(X)
+
+model = Sequential()
+model.add(Dense(4, input_dim=2, activation='relu'))
+model.add(Dense(4, activation='relu'))
+model.add(Dense(3, activation='softmax'))
+
+print("26KSMSCCS02 ABUZAR ANSARI")
+model.summary()
+
+model.compile(
+    loss='sparse_categorical_crossentropy',
+    optimizer='adam',
+    metrics=['accuracy']
+)
+
+model.fit(X, Y, epochs=500, verbose=0)
+
+Xnew, Yreal = make_blobs(
+    n_samples=3,
+    centers=3,
+    n_features=2,
+    random_state=1
+)
+
+Xnew = scalar.transform(Xnew)
+Ynew = model.predict(Xnew)
+
+Yclass = Ynew.argmax(axis=1)
+
+for i in range(len(Xnew)):
+    print("X=%s, Predicted Probability=%s, Predicted Class=%s, Desired=%s"
+          % (Xnew[i], Ynew[i], Yclass[i], Yreal[i]))
+
